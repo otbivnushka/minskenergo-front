@@ -1,7 +1,20 @@
 export const queryKeys = {
   groups: {
     all: ['groups'] as const,
+    byId: (id: number) => ['groups', id] as const,
     lessons: (id: number) => ['groups', id, 'lessons'] as const,
+  },
+  teachers: {
+    all: ['teachers'] as const,
+  },
+  classrooms: {
+    all: ['classrooms'] as const,
+  },
+  topics: {
+    all: ['topics'] as const,
+  },
+  lessonTypes: {
+    all: ['lessonTypes'] as const,
   },
   departments: {
     all: ['departments'] as const,
@@ -11,5 +24,11 @@ export const queryKeys = {
   },
   about: {
     all: ['about'] as const,
+  },
+  appeals: {
+    all: ['appeals'] as const,
+  },
+  users: {
+    all: ['users'] as const,
   },
 }

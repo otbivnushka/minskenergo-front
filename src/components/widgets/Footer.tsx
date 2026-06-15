@@ -1,14 +1,36 @@
+import { Phone, Printer, Mail, Clock, Building2 } from 'lucide-react'
 import Logo from '../../assets/logo.svg'
 
 export function Footer() {
   return (
-    <footer className="flex h-50 shrink-0 items-center justify-between bg-primary-dark px-10">
-      <img className="w-63" src={Logo} alt="logo" />
-      <div>
-        Fax: (+375 17) 215-21-11 E-mail: office@minskenergo.by Телефон горячей линии: (+375 17)
-        325-02-95 Пн, Ср с 12.48 до 17.00 Пт с 12.48 до 16.00 Вт, Чт с 8.00 до 12.00
+    <footer className="flex shrink-0 items-center gap-8 bg-primary-dark px-10 py-6 text-white/80">
+      <img className="h-18 w-auto" src={Logo} alt="Минскэнерго" />
+
+      <div className="flex flex-1 flex-wrap gap-x-10 gap-y-2 text-[15px] leading-snug">
+        <div className="flex items-center gap-2">
+          <Printer size={16} strokeWidth={1.5} className="shrink-0 text-white/50" />
+          <span>(+375 17) 215-21-11</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Mail size={16} strokeWidth={1.5} className="shrink-0 text-white/50" />
+          <span>office@minskenergo.by</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Phone size={16} strokeWidth={1.5} className="shrink-0 text-white/50" />
+          <span>(+375 17) 325-02-95</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Clock size={16} strokeWidth={1.5} className="shrink-0 text-white/50" />
+          <span>Пн, Ср 12:48–17:00 · Пт 12:48–16:00 · Вт, Чт 8:00–12:00</span>
+        </div>
       </div>
-      <div>р/с BY55AKBB30120000133550000000 ОАО «АСБ Беларусбанк» БИК AKBB BY2X</div>
+
+      <div className="flex items-center gap-2 text-[13px] leading-snug text-white/50">
+        <Building2 size={16} strokeWidth={1.5} className="shrink-0" />
+        <span className="max-w-[220px]">
+          р/с BY55AKBB30120000133550000000 · ОАО «АСБ Беларусбанк» · БИК AKBB BY2X
+        </span>
+      </div>
     </footer>
   )
 }

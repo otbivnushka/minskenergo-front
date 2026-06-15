@@ -23,7 +23,7 @@ export function MainPage() {
   const navigate = useNavigate()
 
   return (
-    <KioskLayout noPadding>
+    <KioskLayout title="Главная">
       <div className="flex min-h-full flex-col">
         <Carousel />
         <div className="flex flex-1 items-center justify-center flex-col gap-7.5 px-8.75 pb-2.5">
@@ -53,13 +53,13 @@ const MenuButton: React.FC<MenuButtonProps> = ({ className, onClick, Icon, title
     <button
       onClick={() => onClick()}
       className={clsx(
-        'max-w-187.5 max-h-37.5 w-full p-4 flex flex-1 items-center gap-6 bg-primary rounded-kiosk',
+        'max-w-187.5 max-h-37.5 w-full p-8 flex flex-1 items-center gap-6 bg-primary rounded-kiosk',
         className,
       )}
     >
       <Icon size={80} className='text-white'/>
-      <div className="text-center">
-        <div className="text-[54px] font-semibold leading-tight text-white">{title}</div>
+      <div className="text-center w-full flex justify-center">
+        <div className="text-[40px] font-semibold leading-tight text-white">{title}</div>
       </div>
     </button>
   )

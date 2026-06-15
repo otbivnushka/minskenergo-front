@@ -1,22 +1,24 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --color-primary: #1E4273;
-  --color-primary-light: #2A5A9E;
-  --color-primary-dark: #152F52;
-  --color-divider: #E6E7E9;
-  --color-text-body: #57585A;
-  --color-text-heading: #1E4273;
-  --color-error: #D32F2F;
-  --color-success: #2E7D32;
+  --color-primary: #1e4273;
+  --color-primary-light: #2a5a9e;
+  --color-primary-dark: #152f52;
+  --color-divider: #e6e7e9;
+  --color-text-body: #57585a;
+  --color-text-heading: #1e4273;
+  --color-error: #d32f2f;
+  --color-success: #2e7d32;
   --radius-kiosk: 20px;
   --radius-card: 15px;
-  --font-body: "Engravers Gothic", "Georgia", serif;
-  --font-heading: "Gilam Typeface", "Gilam", "Trebuchet MS", sans-serif;
+  --font-body: 'Inter', 'Georgia', serif;
+  --font-heading: 'Engravers Gothic', 'Gilam', 'Trebuchet MS', sans-serif;
 }
 
 @layer base {
-  html, body, #root {
+  html,
+  body,
+  #root {
     height: 100%;
     margin: 0;
     padding: 0;
@@ -35,7 +37,12 @@
     touch-action: manipulation;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
   }
 }
@@ -43,7 +50,7 @@
 @layer components {
   .scrollbar-kiosk {
     scrollbar-width: auto;
-    scrollbar-color: #C0C4CC transparent;
+    scrollbar-color: #c0c4cc transparent;
   }
   .scrollbar-kiosk::-webkit-scrollbar {
     width: 40px;
@@ -52,7 +59,7 @@
     background: transparent;
   }
   .scrollbar-kiosk::-webkit-scrollbar-thumb {
-    background: #C0C4CC;
+    background: #c0c4cc;
     border-radius: 20px;
     border: 8px solid transparent;
     background-clip: content-box;
@@ -60,33 +67,39 @@
 }
 
 @font-face {
-  font-family: "Engravers Gothic";
-  src: local("Engravers Gothic"), local("EngraversGothic"),
-    url("/fonts/EngraversGothic.woff2") format("woff2"),
-    url("/fonts/EngraversGothic.woff") format("woff"),
-    url("/fonts/EngraversGothic.ttf") format("truetype");
+  font-family: 'Engravers Gothic';
+  src:
+    local('Engravers Gothic'),
+    local('EngraversGothic'),
+    url('/fonts/EngraversGothic.woff2') format('woff2'),
+    url('/fonts/EngraversGothic.woff') format('woff'),
+    url('/fonts/EngraversGothic.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Engravers Gothic";
-  src: local("Engravers Gothic Bold"), local("EngraversGothic-Bold"),
-    url("/fonts/EngraversGothic-Bold.woff2") format("woff2"),
-    url("/fonts/EngraversGothic-Bold.woff") format("woff"),
-    url("/fonts/EngraversGothic-Bold.ttf") format("truetype");
+  font-family: 'Engravers Gothic';
+  src:
+    local('Engravers Gothic Bold'),
+    local('EngraversGothic-Bold'),
+    url('/fonts/EngraversGothic-Bold.woff2') format('woff2'),
+    url('/fonts/EngraversGothic-Bold.woff') format('woff'),
+    url('/fonts/EngraversGothic-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Gilam Typeface";
-  src: local("Gilam Black DEMO"), local("Gilam-BlackDEMO"),
-    url("/fonts/Gilam-BlackDEMO.woff2") format("woff2"),
-    url("/fonts/Gilam-BlackDEMO.woff") format("woff"),
-    url("/fonts/Gilam-BlackDEMO.ttf") format("truetype");
+  font-family: 'Gilam Typeface';
+  src:
+    local('Gilam Black DEMO'),
+    local('Gilam-BlackDEMO'),
+    url('/fonts/Gilam-BlackDEMO.woff2') format('woff2'),
+    url('/fonts/Gilam-BlackDEMO.woff') format('woff'),
+    url('/fonts/Gilam-BlackDEMO.ttf') format('truetype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;

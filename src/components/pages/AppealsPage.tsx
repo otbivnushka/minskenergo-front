@@ -1,19 +1,23 @@
 import { useState, type FormEvent } from 'react'
 import { Send, CheckCircle2 } from 'lucide-react'
 import { KioskLayout } from '../widgets/KioskLayout'
+import { useCreateAppeal } from '../../hooks/queries/useCreateAppeal'
 
 export function AppealsPage() {
   const [text, setText] = useState('')
   const [sent, setSent] = useState(false)
+  const createAppeal = useCreateAppeal()
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (!text.trim()) return
-    setSent(true)
-    setTimeout(() => {
-      setText('')
-      setSent(false)
-    }, 4000)
+    createAppeal.mutate(text, {
+      onSuccess: () => {
+        setSent(true)
+        setText('')
+        setTimeout(() => setSent(false), 4000)
+      },
+    })
   }
 
   return (
@@ -36,11 +40,11 @@ export function AppealsPage() {
           />
           <button
             type="submit"
-            disabled={!text.trim()}
+            disabled={!text.trim() || createAppeal.isPending}
             className="flex items-center justify-center gap-3 rounded-kiosk bg-primary px-10 py-5 text-[24px] font-semibold text-white active:bg-primary-light disabled:opacity-40 transition-colors duration-150"
           >
             <Send size={28} strokeWidth={2} />
-            Отправить
+            {createAppeal.isPending ? 'Отправка...' : 'Отправить'}
           </button>
         </form>
       )}

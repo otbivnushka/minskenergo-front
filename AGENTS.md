@@ -15,19 +15,28 @@ npm run lint     # eslint . (flat config v10)
 ## Структура src/
 
 ```
-api/         — сетевой слой: axios, DTO, эндпоинты
+api/
+├── index.ts         — реэкспорт: Api, queryKeys, axiosInstance
+├── api-client.ts    — единый объект Api со всеми модулями
+├── instance.ts      — axiosInstance (baseURL из .env VITE_API_URL)
+├── constants.ts     — ApiRoutes — все URL-шаблоны
+├── keys.ts          — queryKeys factory
+├── dto/             — типы ответов бэкенда (ApiGroup, ApiLesson…)
+└── requests/        — модули запросов (groups, departments…)
 components/
   ui/        — примитивы (BackButton), без бизнес-логики
   shared/    — переиспользуемые бизнес-компоненты
   widgets/   — составные блоки (Header, Footer, Carousel, KioskLayout)
 pages/       — страницы-роуты, default export
 hooks/
-  queries/   — обёртки над TanStack Query
+  queries/   — обёртки над TanStack Query (useUsers, useGroups…)
 store/       — Zustand: auth, theme, kiosk
 types/       — доменные типы
 utils/       — хелперы (formatDate, и т.п.)
 lib/         — конфиги (QueryClient в queryClient.ts)
 ```
+
+Запросы: `import { Api } from '@/api'` → `Api.groups.getAll()`, `Api.appeals.create(text)`.
 
 При импорте из `components/` указывать подпапку: `../components/widgets/KioskLayout`.
 

@@ -1,14 +1,22 @@
 import { MapPin, MapPinned, Mail, Clock } from 'lucide-react'
 import { KioskLayout } from '../widgets/KioskLayout'
-
-const rows = [
-  { icon: MapPin, label: 'Юридический адрес', value: 'г. Минск, ул. Примерная, 1' },
-  { icon: MapPinned, label: 'Фактический адрес', value: 'г. Минск, ул. Примерная, 1' },
-  { icon: Mail, label: 'Email', value: 'info@example.by' },
-  { icon: Clock, label: 'Часы работы', value: 'Пн—Пт: 08:00 – 17:00\nСб: 08:00 – 14:00' },
-]
+import { useContacts } from '../../hooks/queries/useContacts'
+import { LoadingSpinner } from '../ui/LoadingSpinner'
+import { ErrorState } from '../ui/ErrorState'
 
 export function ContactsPage() {
+  const { data: contacts, isPending, error, refetch } = useContacts()
+
+  if (isPending) return <KioskLayout title="Контактная информация" backTo="/"><LoadingSpinner /></KioskLayout>
+  if (error) return <KioskLayout title="Контактная информация" backTo="/"><ErrorState onRetry={() => refetch()} /></KioskLayout>
+
+  const rows = [
+    { icon: MapPin, label: 'Юридический адрес', value: contacts?.legal_address ?? '' },
+    { icon: MapPinned, label: 'Фактический адрес', value: contacts?.actual_address ?? '' },
+    { icon: Mail, label: 'Email', value: contacts?.email ?? '' },
+    { icon: Clock, label: 'Часы работы', value: contacts?.work_hours ?? '' },
+  ]
+
   return (
     <KioskLayout title="Контактная информация" backTo="/">
       <div className="h-full flex justify-center items-center">
@@ -21,9 +29,7 @@ export function ContactsPage() {
                 </div>
                 <div>
                   <div className="text-[20px] font-semibold text-text-body">{r.label}</div>
-                  <div className="mt-1 whitespace-pre-line text-[24px] leading-snug text-text-heading">
-                    {r.value}
-                  </div>
+                  <div className="mt-1 whitespace-pre-line text-[24px] leading-snug text-text-heading">{r.value}</div>
                 </div>
               </div>
             ))}
@@ -31,7 +37,7 @@ export function ContactsPage() {
           <div className="max-w-[20%]:">
             Схема проезда
             <img src="https://placehold.co/600x400" alt="map" />
-            <p>Примечания: Lorem ipsum dolor sit amet</p>
+            <p>{contacts?.transport_info}</p>
           </div>
         </div>
       </div>

@@ -1,27 +1,18 @@
 import { useState } from 'react'
 import { Search } from 'lucide-react'
 import { KioskLayout } from '../widgets/KioskLayout'
-
-const departments = [
-  { name: 'Отдел кадров', phone: '8(017) 123-45-67', note: 'каб. 101' },
-  { name: 'Бухгалтерия', phone: '8(017) 123-45-68', note: 'каб. 205' },
-  { name: 'Учебный отдел', phone: '8(017) 123-45-69', note: 'каб. 110' },
-  { name: 'Методический отдел', phone: '8(017) 123-45-70', note: 'каб. 112' },
-  { name: 'Администрация', phone: '8(017) 123-45-71', note: 'каб. 301' },
-  { name: 'IT-отдел', phone: '8(017) 123-45-72', note: 'каб. 208' },
-  { name: 'Хозяйственный отдел', phone: '8(017) 123-45-73', note: 'каб. 105' },
-  { name: 'Бухгалтерия', phone: '8(017) 123-45-68', note: 'каб. 205' },
-  { name: 'Учебный отдел', phone: '8(017) 123-45-69', note: 'каб. 110' },
-  { name: 'Методический отдел', phone: '8(017) 123-45-70', note: 'каб. 112' },
-  { name: 'Администрация', phone: '8(017) 123-45-71', note: 'каб. 301' },
-  { name: 'IT-отдел', phone: '8(017) 123-45-72', note: 'каб. 208' },
-  { name: 'Хозяйственный отдел', phone: '8(017) 123-45-73', note: 'каб. 105' },
-]
+import { useDepartments } from '../../hooks/queries/useDepartments'
+import { LoadingSpinner } from '../ui/LoadingSpinner'
+import { ErrorState } from '../ui/ErrorState'
 
 export function PhonebookPage() {
+  const { data: departments, isPending, error, refetch } = useDepartments()
   const [query, setQuery] = useState('')
 
-  const filtered = departments.filter((d) =>
+  if (isPending) return <KioskLayout title="Телефонный справочник" backTo="/"><LoadingSpinner /></KioskLayout>
+  if (error) return <KioskLayout title="Телефонный справочник" backTo="/"><ErrorState onRetry={() => refetch()} /></KioskLayout>
+
+  const filtered = (departments ?? []).filter((d) =>
     d.name.toLowerCase().includes(query.toLowerCase()),
   )
 
@@ -40,7 +31,7 @@ export function PhonebookPage() {
       <div className="flex flex-col gap-3">
         {filtered.map((d) => (
           <div
-            key={d.name}
+            key={d.id}
             className="flex items-center justify-between rounded-[--radius-card] border border-divider px-8 py-6"
           >
             <div>
@@ -51,9 +42,7 @@ export function PhonebookPage() {
           </div>
         ))}
         {filtered.length === 0 && (
-          <div className="py-12 text-center text-[24px] text-text-body">
-            Ничего не найдено
-          </div>
+          <div className="py-12 text-center text-[24px] text-text-body">Ничего не найдено</div>
         )}
       </div>
     </KioskLayout>

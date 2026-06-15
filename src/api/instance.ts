@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { responseToCamel, requestToSnake } from '../utils/transform'
 
 export const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -10,11 +11,19 @@ axiosInstance.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  if (config.data && typeof config.data === 'object' && config.method !== 'get') {
+    config.data = requestToSnake(config.data)
+  }
   return config
 })
 
 axiosInstance.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    if (res.data && typeof res.data === 'object') {
+      res.data = responseToCamel(res.data)
+    }
+    return res
+  },
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('accessToken')

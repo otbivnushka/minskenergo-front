@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
-import type { ApiDepartment } from '../../api/dto/departments.dto'
-import { useDepartments, useCreateDepartment, useUpdateDepartment, useDeleteDepartment } from '../../hooks/queries/useDepartments'
-import { AdminLayout } from '../admin/AdminLayout'
+import type { ApiDepartment } from '../../../api/dto/departments.dto'
+import { useDepartments, useCreateDepartment, useUpdateDepartment, useDeleteDepartment } from '../../../hooks/queries/useDepartments'
+import { AdminLayout } from '../../admin/AdminLayout'
 
 export function AdminDepartmentsPage() {
   const { data: departments, isPending } = useDepartments()

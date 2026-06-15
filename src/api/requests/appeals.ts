@@ -8,7 +8,7 @@ export const appealsRequests = {
   },
 
   create(text: string) {
-    return axiosInstance.post<{ id: number; created_at: string }>(ApiRoutes.APPEALS, { text }).then((r) => r.data)
+    return axiosInstance.post<{ id: number; createdAt: string }>(ApiRoutes.APPEALS, { text }).then((r) => r.data)
   },
 
   markRead(id: number) {

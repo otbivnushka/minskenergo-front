@@ -22,7 +22,7 @@ export function SchedulePage() {
             className="flex flex-col gap-2 rounded-[--radius-card] border border-divider px-8 py-7 text-left active:border-primary active:bg-[#F0F4FA] transition-colors duration-150"
           >
             <div className="text-[30px] font-semibold text-text-heading">{g.name}</div>
-            <div className="text-[20px] text-text-body">{g.date_start} — {g.date_end}</div>
+            <div className="text-[20px] text-text-body">{g.dateStart} — {g.dateEnd}</div>
           </button>
         ))}
       </div>

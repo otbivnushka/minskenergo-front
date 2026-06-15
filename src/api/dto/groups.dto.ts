@@ -1,17 +1,17 @@
 export interface ApiGroup {
   id: number
   name: string
-  date_start: string
-  date_end: string
+  dateStart: string
+  dateEnd: string
 }
 
 export interface ApiLesson {
   id: number
   date: string
-  time_start: string
-  time_end: string
+  timeStart: string
+  timeEnd: string
   topic: string
-  lesson_type: string
+  lessonType: string
   teacher: string
   classroom: string
 }

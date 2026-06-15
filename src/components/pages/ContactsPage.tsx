@@ -11,10 +11,10 @@ export function ContactsPage() {
   if (error) return <KioskLayout title="Контактная информация" backTo="/"><ErrorState onRetry={() => refetch()} /></KioskLayout>
 
   const rows = [
-    { icon: MapPin, label: 'Юридический адрес', value: contacts?.legal_address ?? '' },
-    { icon: MapPinned, label: 'Фактический адрес', value: contacts?.actual_address ?? '' },
+    { icon: MapPin, label: 'Юридический адрес', value: contacts?.legalAddress ?? '' },
+    { icon: MapPinned, label: 'Фактический адрес', value: contacts?.actualAddress ?? '' },
     { icon: Mail, label: 'Email', value: contacts?.email ?? '' },
-    { icon: Clock, label: 'Часы работы', value: contacts?.work_hours ?? '' },
+    { icon: Clock, label: 'Часы работы', value: contacts?.workHours ?? '' },
   ]
 
   return (
@@ -37,7 +37,7 @@ export function ContactsPage() {
           <div className="max-w-[20%]:">
             Схема проезда
             <img src="https://placehold.co/600x400" alt="map" />
-            <p>{contacts?.transport_info}</p>
+            <p>{contacts?.transportInfo}</p>
           </div>
         </div>
       </div>

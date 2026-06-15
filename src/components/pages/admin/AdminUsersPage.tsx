@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
-import { useUsers, useCreateUser, useUpdateUser, useDeleteUser } from '../../hooks/queries/useUsers'
-import { AdminLayout } from '../admin/AdminLayout'
+import { useUsers, useCreateUser, useUpdateUser, useDeleteUser } from '../../../hooks/queries/useUsers'
+import { AdminLayout } from '../../admin/AdminLayout'
 
 export function AdminUsersPage() {
   const { data: users, isPending } = useUsers()

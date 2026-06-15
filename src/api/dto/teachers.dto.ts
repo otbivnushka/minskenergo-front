@@ -1,5 +1,5 @@
 export interface ApiTeacher {
   id: number
-  full_name: string
+  fullName: string
   degree?: string
 }

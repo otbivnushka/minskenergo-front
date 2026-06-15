@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
-import { useLessonTypes, useCreateLessonType, useUpdateLessonType, useDeleteLessonType } from '../../hooks/queries/useLessonTypes'
-import { AdminLayout } from '../admin/AdminLayout'
+import { useTopics, useCreateTopic, useUpdateTopic, useDeleteTopic } from '../../../hooks/queries/useTopics'
+import { AdminLayout } from '../../admin/AdminLayout'
 
-export function AdminLessonTypesPage() {
-  const { data: types, isPending } = useLessonTypes()
-  const create = useCreateLessonType()
-  const update = useUpdateLessonType()
-  const remove = useDeleteLessonType()
+export function AdminTopicsPage() {
+  const { data: topics, isPending } = useTopics()
+  const create = useCreateTopic()
+  const update = useUpdateTopic()
+  const remove = useDeleteTopic()
   const [modal, setModal] = useState<null | 'create' | number>(null)
   const [name, setName] = useState('')
 
@@ -22,7 +22,7 @@ export function AdminLessonTypesPage() {
   return (
     <AdminLayout>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">Виды занятий</h1>
+        <h1 className="text-2xl font-semibold text-gray-900">Темы</h1>
         <button type="button" onClick={openCreate} className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors"><Plus size={18} /> Добавить</button>
       </div>
       {isPending ? <div className="text-gray-400">Загрузка…</div> : (
@@ -30,7 +30,7 @@ export function AdminLessonTypesPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-gray-50 text-gray-500"><tr><th className="px-5 py-3 font-medium">Название</th><th className="w-[120px] px-5 py-3 font-medium" /></tr></thead>
             <tbody>
-              {types?.map((t: { id: number; name: string }) => (
+              {topics?.map((t: { id: number; name: string }) => (
                 <tr key={t.id} className="border-t border-gray-100">
                   <td className="px-5 py-3 font-medium text-gray-900">{t.name}</td>
                   <td className="px-5 py-3"><div className="flex gap-2">

@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LogIn, AlertCircle } from 'lucide-react'
-import { Api } from '../../api'
-import { useAuthStore } from '../../store/authStore'
+import { Api } from '../../../api'
+import { useAuthStore } from '../../../stores/authStore'
 
 export function LoginPage() {
   const [username, setUsername] = useState('')

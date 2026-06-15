@@ -28,9 +28,9 @@ export function ScheduleGroupPage() {
             className="grid grid-cols-[160px_140px_1fr_180px_200px] gap-0 border-t border-divider text-[22px]"
           >
             <div className="border-r border-divider px-5 py-4 text-primary">{l.date}</div>
-            <div className="border-r border-divider px-5 py-4 font-medium text-text-body">{l.time_start}–{l.time_end}</div>
+            <div className="border-r border-divider px-5 py-4 font-medium text-text-body">{l.timeStart}–{l.timeEnd}</div>
             <div className="border-r border-divider px-5 py-4 font-semibold text-text-heading">{l.topic}</div>
-            <div className="border-r border-divider px-5 py-4 text-text-body">{l.lesson_type}</div>
+            <div className="border-r border-divider px-5 py-4 text-text-body">{l.lessonType}</div>
             <div className="px-5 py-4 text-text-body">{l.classroom}</div>
           </div>
         ))}

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
-import type { ApiGroup } from '../../api/dto/groups.dto'
-import { useGroups, useCreateGroup, useUpdateGroup, useDeleteGroup } from '../../hooks/queries/useGroups'
-import { AdminLayout } from '../admin/AdminLayout'
+import type { ApiGroup } from '../../../api/dto/groups.dto'
+import { useGroups, useCreateGroup, useUpdateGroup, useDeleteGroup } from '../../../hooks/queries/useGroups'
+import { AdminLayout } from '../../admin/AdminLayout'
 
 export function AdminGroupsPage() {
   const { data: groups, isPending } = useGroups()
@@ -15,10 +15,10 @@ export function AdminGroupsPage() {
   const [dateEnd, setDateEnd] = useState('')
 
   const openCreate = () => { setName(''); setDateStart(''); setDateEnd(''); setModal('create') }
-  const openEdit = (g: ApiGroup) => { setName(g.name); setDateStart(g.date_start); setDateEnd(g.date_end); setModal(g.id) }
+  const openEdit = (g: ApiGroup) => { setName(g.name); setDateStart(g.dateStart); setDateEnd(g.dateEnd); setModal(g.id) }
 
   const save = () => {
-    const data = { name, date_start: dateStart, date_end: dateEnd }
+    const data = { name, dateStart, dateEnd }
     if (modal === 'create') create.mutate(data as never, { onSuccess: () => setModal(null) })
     else update.mutate({ id: modal as number, data: data as never }, { onSuccess: () => setModal(null) })
   }
@@ -37,8 +37,8 @@ export function AdminGroupsPage() {
               {groups?.map((g) => (
                 <tr key={g.id} className="border-t border-gray-100">
                   <td className="px-5 py-3 font-medium text-gray-900">{g.name}</td>
-                  <td className="px-5 py-3 text-gray-600">{g.date_start}</td>
-                  <td className="px-5 py-3 text-gray-600">{g.date_end}</td>
+                  <td className="px-5 py-3 text-gray-600">{g.dateStart}</td>
+                  <td className="px-5 py-3 text-gray-600">{g.dateEnd}</td>
                   <td className="px-5 py-3"><div className="flex gap-2">
                     <button type="button" onClick={() => openEdit(g)} className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-primary transition-colors"><Pencil size={16} /></button>
                     <button type="button" onClick={() => { if (confirm('Удалить?')) remove.mutate(g.id) }} className="rounded-lg p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors"><Trash2 size={16} /></button>

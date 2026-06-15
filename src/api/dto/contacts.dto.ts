@@ -1,7 +1,7 @@
 export interface ApiContactInfo {
-  legal_address: string
-  actual_address: string
+  legalAddress: string
+  actualAddress: string
   email: string
-  work_hours: string
-  transport_info: string
+  workHours: string
+  transportInfo: string
 }

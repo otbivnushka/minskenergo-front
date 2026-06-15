@@ -1,12 +1,21 @@
 import type { ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
-  Users, GraduationCap, Building2, BookOpen,
-  ClipboardList, Phone, Mail, FileText, MessageSquareText, Shield,
-  LogOut, ArrowLeftFromLine,
+  Users,
+  GraduationCap,
+  Building2,
+  BookOpen,
+  ClipboardList,
+  Phone,
+  Mail,
+  FileText,
+  MessageSquareText,
+  Shield,
+  LogOut,
+  ArrowLeftFromLine,
 } from 'lucide-react'
 import { clsx } from 'clsx'
-import { useAuthStore } from '../../store/authStore'
+import { useAuthStore } from '../../stores/authStore'
 
 interface Props {
   children: ReactNode
@@ -14,10 +23,20 @@ interface Props {
 
 const navItems = [
   { to: '/admin/groups', label: 'Группы', icon: Users, roles: ['admin', 'methodist'] },
-  { to: '/admin/teachers', label: 'Преподаватели', icon: GraduationCap, roles: ['admin', 'methodist'] },
+  {
+    to: '/admin/teachers',
+    label: 'Преподаватели',
+    icon: GraduationCap,
+    roles: ['admin', 'methodist'],
+  },
   { to: '/admin/classrooms', label: 'Аудитории', icon: Building2, roles: ['admin', 'methodist'] },
   { to: '/admin/topics', label: 'Темы', icon: BookOpen, roles: ['admin', 'methodist'] },
-  { to: '/admin/lesson-types', label: 'Виды занятий', icon: ClipboardList, roles: ['admin', 'methodist'] },
+  {
+    to: '/admin/lesson-types',
+    label: 'Виды занятий',
+    icon: ClipboardList,
+    roles: ['admin', 'methodist'],
+  },
   { to: '/admin/departments', label: 'Справочник', icon: Phone, roles: ['admin'] },
   { to: '/admin/contacts', label: 'Контакты', icon: Mail, roles: ['admin'] },
   { to: '/admin/about', label: 'Об организации', icon: FileText, roles: ['admin'] },
@@ -54,7 +73,9 @@ export function AdminLayout({ children }: Props) {
                 className={({ isActive }) =>
                   clsx(
                     'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
-                    isActive ? 'bg-white/15 font-semibold text-white' : 'text-white/70 hover:bg-white/10 hover:text-white',
+                    isActive
+                      ? 'bg-white/15 font-semibold text-white'
+                      : 'text-white/70 hover:bg-white/10 hover:text-white',
                   )
                 }
               >
@@ -70,7 +91,10 @@ export function AdminLayout({ children }: Props) {
           </div>
           <button
             type="button"
-            onClick={() => { logout(); navigate('/login') }}
+            onClick={() => {
+              logout()
+              navigate('/login')
+            }}
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/70 hover:bg-white/10 hover:text-white transition-colors"
           >
             <LogOut size={18} strokeWidth={1.8} />

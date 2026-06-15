@@ -6,17 +6,18 @@ import { ContactsPage } from './components/pages/ContactsPage'
 import { PhonebookPage } from './components/pages/PhonebookPage'
 import { AboutPage } from './components/pages/AboutPage'
 import { AppealsPage } from './components/pages/AppealsPage'
-import { LoginPage } from './components/pages/LoginPage'
-import { AdminGroupsPage } from './components/pages/AdminGroupsPage'
-import { AdminTeachersPage } from './components/pages/AdminTeachersPage'
-import { AdminClassroomsPage } from './components/pages/AdminClassroomsPage'
-import { AdminTopicsPage } from './components/pages/AdminTopicsPage'
-import { AdminLessonTypesPage } from './components/pages/AdminLessonTypesPage'
-import { AdminDepartmentsPage } from './components/pages/AdminDepartmentsPage'
-import { AdminContactsPage } from './components/pages/AdminContactsPage'
-import { AdminAboutPage } from './components/pages/AdminAboutPage'
-import { AdminAppealsPage } from './components/pages/AdminAppealsPage'
-import { AdminUsersPage } from './components/pages/AdminUsersPage'
+import { LoginPage } from './components/pages/admin/LoginPage'
+import { AdminGroupsPage } from './components/pages/admin/AdminGroupsPage'
+import { AdminTeachersPage } from './components/pages/admin/AdminTeachersPage'
+import { AdminClassroomsPage } from './components/pages/admin/AdminClassroomsPage'
+import { AdminTopicsPage } from './components/pages/admin/AdminTopicsPage'
+import { AdminLessonTypesPage } from './components/pages/admin/AdminLessonTypesPage'
+import { AdminDepartmentsPage } from './components/pages/admin/AdminDepartmentsPage'
+import { AdminContactsPage } from './components/pages/admin/AdminContactsPage'
+import { AdminAboutPage } from './components/pages/admin/AdminAboutPage'
+import AdminAboutEditPage from './components/pages/admin/AdminAboutEditPage'
+import { AdminAppealsPage } from './components/pages/admin/AdminAppealsPage'
+import { AdminUsersPage } from './components/pages/admin/AdminUsersPage'
 import { ProtectedRoute } from './components/admin/ProtectedRoute'
 
 export default function App() {
@@ -32,16 +33,94 @@ export default function App() {
         <Route path="/appeals" element={<AppealsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/admin" element={<Navigate to="/admin/groups" replace />} />
-        <Route path="/admin/groups" element={<ProtectedRoute><AdminGroupsPage /></ProtectedRoute>} />
-        <Route path="/admin/teachers" element={<ProtectedRoute><AdminTeachersPage /></ProtectedRoute>} />
-        <Route path="/admin/classrooms" element={<ProtectedRoute><AdminClassroomsPage /></ProtectedRoute>} />
-        <Route path="/admin/topics" element={<ProtectedRoute><AdminTopicsPage /></ProtectedRoute>} />
-        <Route path="/admin/lesson-types" element={<ProtectedRoute><AdminLessonTypesPage /></ProtectedRoute>} />
-        <Route path="/admin/departments" element={<ProtectedRoute requiredRole="admin"><AdminDepartmentsPage /></ProtectedRoute>} />
-        <Route path="/admin/contacts" element={<ProtectedRoute requiredRole="admin"><AdminContactsPage /></ProtectedRoute>} />
-        <Route path="/admin/about" element={<ProtectedRoute requiredRole="admin"><AdminAboutPage /></ProtectedRoute>} />
-        <Route path="/admin/appeals" element={<ProtectedRoute requiredRole="admin"><AdminAppealsPage /></ProtectedRoute>} />
-        <Route path="/admin/users" element={<ProtectedRoute requiredRole="admin"><AdminUsersPage /></ProtectedRoute>} />
+        <Route
+          path="/admin/groups"
+          element={
+            <ProtectedRoute>
+              <AdminGroupsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/teachers"
+          element={
+            <ProtectedRoute>
+              <AdminTeachersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/classrooms"
+          element={
+            <ProtectedRoute>
+              <AdminClassroomsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/topics"
+          element={
+            <ProtectedRoute>
+              <AdminTopicsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/lesson-types"
+          element={
+            <ProtectedRoute>
+              <AdminLessonTypesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/departments"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminDepartmentsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/contacts"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminContactsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/about"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminAboutPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/about/edit"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminAboutEditPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/appeals"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminAppealsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminUsersPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </BrowserRouter>
   )

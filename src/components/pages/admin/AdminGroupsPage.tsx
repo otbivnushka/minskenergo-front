@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Plus, Pencil, Trash2 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Plus, Pencil, Trash2, BookOpen } from 'lucide-react'
 import type { ApiGroup } from '../../../api/dto/groups.dto'
 import { useGroups, useCreateGroup, useUpdateGroup, useDeleteGroup } from '../../../hooks/queries/useGroups'
 import { AdminLayout } from '../../admin/AdminLayout'
 
 export function AdminGroupsPage() {
+  const navigate = useNavigate()
   const { data: groups, isPending } = useGroups()
   const create = useCreateGroup()
   const update = useUpdateGroup()
@@ -32,7 +34,7 @@ export function AdminGroupsPage() {
       {isPending ? <div className="text-gray-400">Загрузка…</div> : (
         <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-gray-500"><tr><th className="px-5 py-3 font-medium">Название</th><th className="px-5 py-3 font-medium">Дата начала</th><th className="px-5 py-3 font-medium">Дата конца</th><th className="w-[120px] px-5 py-3 font-medium" /></tr></thead>
+            <thead className="bg-gray-50 text-gray-500"><tr><th className="px-5 py-3 font-medium">Название</th><th className="px-5 py-3 font-medium">Дата начала</th><th className="px-5 py-3 font-medium">Дата конца</th><th className="px-5 py-3 font-medium" /></tr></thead>
             <tbody>
               {groups?.map((g) => (
                 <tr key={g.id} className="border-t border-gray-100">
@@ -40,6 +42,7 @@ export function AdminGroupsPage() {
                   <td className="px-5 py-3 text-gray-600">{g.dateStart}</td>
                   <td className="px-5 py-3 text-gray-600">{g.dateEnd}</td>
                   <td className="px-5 py-3"><div className="flex gap-2">
+                    <button type="button" onClick={() => navigate(`/admin/groups/${g.id}/lessons`)} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-primary hover:bg-primary/5 transition-colors"><BookOpen size={14} /> Уроки</button>
                     <button type="button" onClick={() => openEdit(g)} className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-primary transition-colors"><Pencil size={16} /></button>
                     <button type="button" onClick={() => { if (confirm('Удалить?')) remove.mutate(g.id) }} className="rounded-lg p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-colors"><Trash2 size={16} /></button>
                   </div></td>

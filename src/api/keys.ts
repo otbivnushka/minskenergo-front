@@ -31,4 +31,7 @@ export const queryKeys = {
   users: {
     all: ['users'] as const,
   },
+  lessons: {
+    all: ['lessons'] as const,
+  },
 }

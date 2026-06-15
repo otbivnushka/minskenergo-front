@@ -8,6 +8,7 @@ import { AboutPage } from './components/pages/AboutPage'
 import { AppealsPage } from './components/pages/AppealsPage'
 import { LoginPage } from './components/pages/admin/LoginPage'
 import { AdminGroupsPage } from './components/pages/admin/AdminGroupsPage'
+import { AdminGroupLessonsPage } from './components/pages/admin/AdminGroupLessonsPage'
 import { AdminTeachersPage } from './components/pages/admin/AdminTeachersPage'
 import { AdminClassroomsPage } from './components/pages/admin/AdminClassroomsPage'
 import { AdminTopicsPage } from './components/pages/admin/AdminTopicsPage'
@@ -38,6 +39,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <AdminGroupsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/groups/:groupId/lessons"
+          element={
+            <ProtectedRoute>
+              <AdminGroupLessonsPage />
             </ProtectedRoute>
           }
         />

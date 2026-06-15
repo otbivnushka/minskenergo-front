@@ -9,6 +9,7 @@ import { classroomsRequests } from './requests/classrooms'
 import { topicsRequests } from './requests/topics'
 import { lessonTypesRequests } from './requests/lessonTypes'
 import { usersRequests } from './requests/users'
+import { lessonsRequests } from './requests/lessons'
 
 export const Api = {
   groups: groupsRequests,
@@ -22,4 +23,5 @@ export const Api = {
   topics: topicsRequests,
   lessonTypes: lessonTypesRequests,
   users: usersRequests,
+  lessons: lessonsRequests,
 }

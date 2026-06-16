@@ -7,8 +7,18 @@ import { ErrorState } from '../ui/ErrorState'
 export function ContactsPage() {
   const { data: contacts, isPending, error, refetch } = useContacts()
 
-  if (isPending) return <KioskLayout title="Контактная информация" backTo="/"><LoadingSpinner /></KioskLayout>
-  if (error) return <KioskLayout title="Контактная информация" backTo="/"><ErrorState onRetry={() => refetch()} /></KioskLayout>
+  if (isPending)
+    return (
+      <KioskLayout title="Контактная информация" backTo="/">
+        <LoadingSpinner />
+      </KioskLayout>
+    )
+  if (error)
+    return (
+      <KioskLayout title="Контактная информация" backTo="/">
+        <ErrorState onRetry={() => refetch()} />
+      </KioskLayout>
+    )
 
   const rows = [
     { icon: MapPin, label: 'Юридический адрес', value: contacts?.legalAddress ?? '' },
@@ -29,7 +39,9 @@ export function ContactsPage() {
                 </div>
                 <div>
                   <div className="text-[20px] font-semibold text-text-body">{r.label}</div>
-                  <div className="mt-1 whitespace-pre-line text-[24px] leading-snug text-text-heading">{r.value}</div>
+                  <div className="mt-1 whitespace-pre-line text-[24px] leading-snug text-primary">
+                    {r.value}
+                  </div>
                 </div>
               </div>
             ))}

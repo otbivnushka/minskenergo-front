@@ -2,7 +2,12 @@ import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Plus, Pencil, Trash2, ArrowLeft } from 'lucide-react'
 import type { ApiLessonFull, CreateLessonDto } from '../../../api/dto/groups.dto'
-import { useLessons, useCreateLesson, useUpdateLesson, useDeleteLesson } from '../../../hooks/queries/useLessons'
+import {
+  useLessons,
+  useCreateLesson,
+  useUpdateLesson,
+  useDeleteLesson,
+} from '../../../hooks/queries/useLessons'
 import { useTopics } from '../../../hooks/queries/useTopics'
 import { useLessonTypes } from '../../../hooks/queries/useLessonTypes'
 import { useTeachers } from '../../../hooks/queries/useTeachers'
@@ -98,7 +103,7 @@ export function AdminGroupLessonsPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+          className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary"
         >
           <Plus size={18} /> Создать урок
         </button>
@@ -166,8 +171,14 @@ export function AdminGroupLessonsPage() {
       )}
 
       {modal !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setModal(null)}>
-          <div className="w-[520px] rounded-xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+          onClick={() => setModal(null)}
+        >
+          <div
+            className="w-[520px] rounded-xl bg-white p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h2 className="mb-4 text-lg font-semibold text-gray-900">
               {modal === 'create' ? 'Создать урок' : 'Редактировать урок'}
             </h2>
@@ -212,7 +223,9 @@ export function AdminGroupLessonsPage() {
               >
                 <option value={0}>— выберите —</option>
                 {topics?.map((t) => (
-                  <option key={t.id} value={t.id}>{t.name}</option>
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
                 ))}
               </select>
             </div>
@@ -226,7 +239,9 @@ export function AdminGroupLessonsPage() {
               >
                 <option value={0}>— выберите —</option>
                 {lessonTypes?.map((t) => (
-                  <option key={t.id} value={t.id}>{t.name}</option>
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
                 ))}
               </select>
             </div>
@@ -240,7 +255,9 @@ export function AdminGroupLessonsPage() {
               >
                 <option value={0}>— выберите —</option>
                 {teachers?.map((t) => (
-                  <option key={t.id} value={t.id}>{t.fullName}</option>
+                  <option key={t.id} value={t.id}>
+                    {t.fullName}
+                  </option>
                 ))}
               </select>
             </div>
@@ -254,7 +271,9 @@ export function AdminGroupLessonsPage() {
               >
                 <option value={0}>— выберите —</option>
                 {classrooms?.map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
                 ))}
               </select>
             </div>
@@ -270,8 +289,16 @@ export function AdminGroupLessonsPage() {
               <button
                 type="button"
                 onClick={save}
-                disabled={!form.date || !form.timeStart || !form.timeEnd || !form.topicId || !form.lessonTypeId || !form.teacherId || !form.classroomId}
-                className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-60"
+                disabled={
+                  !form.date ||
+                  !form.timeStart ||
+                  !form.timeEnd ||
+                  !form.topicId ||
+                  !form.lessonTypeId ||
+                  !form.teacherId ||
+                  !form.classroomId
+                }
+                className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary disabled:opacity-60"
               >
                 Сохранить
               </button>

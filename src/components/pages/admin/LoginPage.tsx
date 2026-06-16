@@ -29,7 +29,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary to-primary-dark">
+    <div className="flex h-full items-center justify-center bg-primary">
       <form
         onSubmit={handleSubmit}
         className="flex w-[400px] flex-col gap-6 rounded-2xl bg-white px-10 py-12 shadow-2xl"
@@ -73,7 +73,7 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-light disabled:opacity-50 transition-colors"
+          className="flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary disabled:opacity-50 transition-colors"
         >
           <LogIn size={20} />
           {loading ? 'Вход...' : 'Войти'}

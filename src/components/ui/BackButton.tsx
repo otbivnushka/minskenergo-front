@@ -12,10 +12,10 @@ export function BackButton({ to }: Props) {
     <button
       type="button"
       onClick={() => navigate(to ?? (-1 as unknown as string))}
-      className="flex gap-4 shrink-0 items-center justify-center gap-1 rounded-kiosk active:scale-95 active:bg-primary-light transition-transform duration-150"
+      className="flex gap-4 shrink-0 items-center justify-center rounded-kiosk active:scale-95 transition-transform duration-150"
     >
       <ArrowLeft size={40} strokeWidth={2.5} />
-      <span className=" font-medium leading-tight">Назад</span>
+      <span className="font-medium leading-tight">Назад</span>
     </button>
   )
 }

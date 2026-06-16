@@ -17,9 +17,7 @@ export function KioskLayout({ title, backTo, children }: Props) {
     <div className="flex h-full flex-col bg-white">
       <Header />
       <div className="flex h-12.5 shrink-0 items-end justify-between gap-4 px-10">
-        {title && (
-          <h1 className="leading-tight text-[44px] font-semibold text-text-heading">{title}</h1>
-        )}
+        {title && <h1 className="leading-tight text-[44px] font-semibold text-primary">{title}</h1>}
         {backTo !== undefined && (
           <div className="">
             <BackButton to={backTo} />

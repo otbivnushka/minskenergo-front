@@ -64,7 +64,7 @@ export function AdminAboutPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
+          className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary transition-colors"
         >
           <Plus size={18} /> Добавить
         </button>
@@ -155,7 +155,7 @@ export function AdminAboutPage() {
               <button
                 type="button"
                 onClick={save}
-                className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-light transition-colors"
+                className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary transition-colors"
               >
                 Сохранить
               </button>

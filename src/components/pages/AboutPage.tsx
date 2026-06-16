@@ -8,7 +8,7 @@ import { ErrorState } from '../ui/ErrorState'
 
 export function AboutPage() {
   const { data: sections, isPending, error, refetch } = useAboutSections()
-  const [open, setOpen] = useState<number | null>(null)
+  const [open, setOpen] = useState<number>(0)
 
   if (isPending)
     return (
@@ -37,7 +37,7 @@ export function AboutPage() {
                   className="flex w-full items-center gap-4 px-6 py-5 active:bg-[#F0F4FA] transition-colors duration-150"
                 >
                   <div className="mt-2.5 flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-primary text-white" />
-                  <h2 className="flex-1 text-left h-min text-[28px] leading-none font-semibold text-text-heading">
+                  <h2 className="flex-1 text-left h-min text-[28px] leading-none font-semibold text-primary">
                     {s.title}
                   </h2>
                   <ChevronDown

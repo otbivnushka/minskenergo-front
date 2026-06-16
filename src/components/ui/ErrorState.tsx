@@ -14,7 +14,7 @@ export function ErrorState({ message = 'Ошибка загрузки', onRetry 
         <button
           type="button"
           onClick={onRetry}
-          className="flex items-center gap-2 rounded-[--radius-kiosk] bg-primary px-6 py-3 text-[20px] text-white active:bg-primary-light transition-colors"
+          className="flex items-center gap-2 rounded-kiosk bg-primary px-6 py-3 text-[20px] text-white active:bg-primary transition-colors"
         >
           <RefreshCw size={24} strokeWidth={2} />
           Повторить

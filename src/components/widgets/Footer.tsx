@@ -3,7 +3,7 @@ import Logo from '../../assets/logo.svg'
 
 export function Footer() {
   return (
-    <footer className="flex shrink-0 items-center gap-8 bg-primary-dark px-10 py-6 text-white/80">
+    <footer className="flex shrink-0 items-center gap-8 bg-primary px-10 py-6 text-white/80">
       <img className="h-18 w-auto" src={Logo} alt="Минскэнерго" />
 
       <div className="flex flex-1 flex-wrap gap-x-10 gap-y-2 text-[15px] leading-snug">

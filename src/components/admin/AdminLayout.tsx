@@ -53,12 +53,8 @@ export function AdminLayout({ children }: Props) {
     <div className="flex h-full bg-gray-50">
       <aside className="flex w-[240px] shrink-0 flex-col bg-primary text-white">
         <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-lg font-bold">
-            УЦ
-          </div>
-          <div>
-            <div className="text-sm font-semibold leading-tight">Учебный центр</div>
-            <div className="text-xs leading-tight text-white/60">Панель управления</div>
+          <div className="mb-2 px-3 text-xs text-white/50">
+            {user?.username} · {user?.role === 'admin' ? 'Администратор' : 'Методист'}
           </div>
         </div>
 
@@ -86,9 +82,6 @@ export function AdminLayout({ children }: Props) {
         </nav>
 
         <div className="border-t border-white/10 px-3 py-3">
-          <div className="mb-2 px-3 text-xs text-white/50">
-            {user?.username} · {user?.role === 'admin' ? 'Администратор' : 'Методист'}
-          </div>
           <button
             type="button"
             onClick={() => {

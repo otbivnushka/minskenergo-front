@@ -35,13 +35,13 @@ export function AppealsPage() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Введите текст обращения..."
-            className="scrollbar-kiosk min-h-62.5 flex-1 resize-none rounded-kiosk border border-divider bg-[#F5F7FA] px-8 py-6 text-[24px] leading-relaxed text-text-heading outline-none placeholder:text-text-body/50 focus:border-primary"
+            className="scrollbar-kiosk min-h-62.5 flex-1 resize-none rounded-kiosk border border-divider bg-[#F5F7FA] px-8 py-6 text-[24px] leading-relaxed text-primary outline-none placeholder:text-text-body/50 focus:border-primary"
             rows={6}
           />
           <button
             type="submit"
             disabled={!text.trim() || createAppeal.isPending}
-            className="flex items-center justify-center gap-3 rounded-kiosk bg-primary px-10 py-5 text-[24px] font-semibold text-white active:bg-primary-light disabled:opacity-40 transition-colors duration-150"
+            className="flex items-center justify-center gap-3 rounded-kiosk bg-primary px-10 py-5 text-[24px] font-semibold text-white active:bg-primary disabled:opacity-40 transition-colors duration-150"
           >
             <Send size={28} strokeWidth={2} />
             {createAppeal.isPending ? 'Отправка...' : 'Отправить'}

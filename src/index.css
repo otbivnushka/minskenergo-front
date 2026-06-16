@@ -2,11 +2,8 @@
 
 @theme {
   --color-primary: #1e4273;
-  --color-primary-light: #2a5a9e;
-  --color-primary-dark: #152f52;
   --color-divider: #e6e7e9;
   --color-text-body: #57585a;
-  --color-text-heading: #1e4273;
   --color-error: #d32f2f;
   --color-success: #2e7d32;
   --radius-kiosk: 20px;

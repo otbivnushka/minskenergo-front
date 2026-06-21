@@ -22,6 +22,9 @@ export const ApiRoutes = {
   LESSON_TYPE_BY_ID: (id: number) => `/lesson-types/${id}`,
   USERS: '/users',
   USER_BY_ID: (id: number) => `/users/${id}`,
+  CURRICULUMS: '/curriculums',
+  CURRICULUM_BY_ID: (id: number) => `/curriculums/${id}`,
+  CURRICULUM_TOPICS: (id: number) => `/curriculums/${id}/topics`,
   LOGIN: '/auth/login',
   ME: '/auth/me',
 } as const

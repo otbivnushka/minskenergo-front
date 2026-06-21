@@ -1,6 +1,7 @@
 export interface ApiGroup {
   id: number
   name: string
+  curriculumId?: number
   dateStart: string
   dateEnd: string
 }

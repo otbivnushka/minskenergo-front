@@ -1,25 +1,26 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { MainPage } from './components/pages/MainPage'
-import { SchedulePage } from './components/pages/SchedulePage'
-import { ScheduleGroupPage } from './components/pages/ScheduleGroupPage'
-import { ContactsPage } from './components/pages/ContactsPage'
-import { PhonebookPage } from './components/pages/PhonebookPage'
-import { AboutPage } from './components/pages/AboutPage'
-import { AppealsPage } from './components/pages/AppealsPage'
-import { LoginPage } from './components/pages/admin/LoginPage'
-import { AdminGroupsPage } from './components/pages/admin/AdminGroupsPage'
-import { AdminGroupLessonsPage } from './components/pages/admin/AdminGroupLessonsPage'
-import { AdminTeachersPage } from './components/pages/admin/AdminTeachersPage'
-import { AdminClassroomsPage } from './components/pages/admin/AdminClassroomsPage'
-import { AdminTopicsPage } from './components/pages/admin/AdminTopicsPage'
-import { AdminLessonTypesPage } from './components/pages/admin/AdminLessonTypesPage'
-import { AdminDepartmentsPage } from './components/pages/admin/AdminDepartmentsPage'
-import { AdminContactsPage } from './components/pages/admin/AdminContactsPage'
-import { AdminAboutPage } from './components/pages/admin/AdminAboutPage'
-import AdminAboutEditPage from './components/pages/admin/AdminAboutEditPage'
-import { AdminAppealsPage } from './components/pages/admin/AdminAppealsPage'
-import { AdminUsersPage } from './components/pages/admin/AdminUsersPage'
-import { ProtectedRoute } from './components/admin/ProtectedRoute'
+import { MainPage } from './components/pages/main-page'
+import { SchedulePage } from './components/pages/schedule-page'
+import { ScheduleGroupPage } from './components/pages/schedule-group-page'
+import { ContactsPage } from './components/pages/contacts-page'
+import { PhonebookPage } from './components/pages/phonebook-page'
+import { AboutPage } from './components/pages/about-page'
+import { AppealsPage } from './components/pages/appeals-page'
+import { LoginPage } from './components/pages/admin/login-page'
+import { AdminGroupsPage } from './components/pages/admin/groups-page'
+import { AdminGroupLessonsPage } from './components/pages/admin/group-lessons-page'
+import { AdminTeachersPage } from './components/pages/admin/teachers-page'
+import { AdminClassroomsPage } from './components/pages/admin/classrooms-page'
+import { AdminTopicsPage } from './components/pages/admin/topics-page'
+import { AdminCurriculumsPage } from './components/pages/admin/curriculums-page'
+import { AdminLessonTypesPage } from './components/pages/admin/lesson-types-page'
+import { AdminDepartmentsPage } from './components/pages/admin/departments-page'
+import { AdminContactsPage } from './components/pages/admin/contacts-page'
+import { AdminAboutPage } from './components/pages/admin/about-page'
+import AdminAboutEditPage from './components/pages/admin/about-edit-page'
+import { AdminAppealsPage } from './components/pages/admin/appeals-page'
+import { AdminUsersPage } from './components/pages/admin/users-page'
+import { ProtectedRoute } from './components/widgets/protected-route'
 
 export default function App() {
   return (
@@ -71,6 +72,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <AdminTopicsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/curriculums"
+          element={
+            <ProtectedRoute>
+              <AdminCurriculumsPage />
             </ProtectedRoute>
           }
         />

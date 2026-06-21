@@ -34,4 +34,7 @@ export const queryKeys = {
   lessons: {
     all: ['lessons'] as const,
   },
+  curriculums: {
+    all: ['curriculums'] as const,
+  },
 }

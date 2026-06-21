@@ -10,6 +10,7 @@ import { topicsRequests } from './requests/topics'
 import { lessonTypesRequests } from './requests/lessonTypes'
 import { usersRequests } from './requests/users'
 import { lessonsRequests } from './requests/lessons'
+import { curriculumsRequests } from './requests/curriculums'
 
 export const Api = {
   groups: groupsRequests,
@@ -24,4 +25,5 @@ export const Api = {
   lessonTypes: lessonTypesRequests,
   users: usersRequests,
   lessons: lessonsRequests,
+  curriculums: curriculumsRequests,
 }

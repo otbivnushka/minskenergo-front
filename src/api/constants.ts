@@ -25,6 +25,10 @@ export const ApiRoutes = {
   CURRICULUMS: '/curriculums',
   CURRICULUM_BY_ID: (id: number) => `/curriculums/${id}`,
   CURRICULUM_TOPICS: (id: number) => `/curriculums/${id}/topics`,
+  IMAGES: '/images',
+  IMAGE_BY_ID: (id: number) => `/images/${id}`,
+  SLIDES: '/slides',
+  SLIDE_BY_ID: (id: number) => `/slides/${id}`,
   LOGIN: '/auth/login',
   ME: '/auth/me',
 } as const

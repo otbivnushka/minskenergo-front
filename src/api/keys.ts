@@ -37,4 +37,10 @@ export const queryKeys = {
   curriculums: {
     all: ['curriculums'] as const,
   },
+  images: {
+    all: ['images'] as const,
+  },
+  slides: {
+    all: ['slides'] as const,
+  },
 }

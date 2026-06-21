@@ -12,6 +12,8 @@ import {
   FileText,
   MessageSquareText,
   Shield,
+  Image,
+  SlidersHorizontal,
   LogOut,
   ArrowLeftFromLine,
 } from 'lucide-react'
@@ -47,6 +49,8 @@ const navItems = [
   { to: '/admin/departments', label: 'Справочник', icon: Phone, roles: ['admin'] },
   { to: '/admin/contacts', label: 'Контакты', icon: Mail, roles: ['admin'] },
   { to: '/admin/about', label: 'Об организации', icon: FileText, roles: ['admin'] },
+  { to: '/admin/images', label: 'Изображения', icon: Image, roles: ['admin'] },
+  { to: '/admin/slides', label: 'Слайды', icon: SlidersHorizontal, roles: ['admin'] },
   { to: '/admin/appeals', label: 'Обращения', icon: MessageSquareText, roles: ['admin'] },
   { to: '/admin/users', label: 'Пользователи', icon: Shield, roles: ['admin'] },
 ]

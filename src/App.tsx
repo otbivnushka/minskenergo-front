@@ -20,6 +20,8 @@ import { AdminAboutPage } from './components/pages/admin/about-page'
 import AdminAboutEditPage from './components/pages/admin/about-edit-page'
 import { AdminAppealsPage } from './components/pages/admin/appeals-page'
 import { AdminUsersPage } from './components/pages/admin/users-page'
+import { AdminImagesPage } from './components/pages/admin/images-page'
+import { AdminSlidesPage } from './components/pages/admin/slides-page'
 import { ProtectedRoute } from './components/widgets/protected-route'
 
 export default function App() {
@@ -128,6 +130,22 @@ export default function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <AdminAppealsPage />
+            </ProtectedRoute>
+          }
+        />
+          <Route
+          path="/admin/images"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminImagesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/slides"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminSlidesPage />
             </ProtectedRoute>
           }
         />

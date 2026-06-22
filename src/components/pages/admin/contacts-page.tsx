@@ -33,6 +33,7 @@ const AdminContactsPage: React.FC = () => {
     { key: 'email', label: 'Email' },
     { key: 'workHours', label: 'Часы работы' },
     { key: 'transportInfo', label: 'Транспорт' },
+    { key: 'mapImageUrl', label: 'Карта (URL изображения)' },
   ]
 
   return (

@@ -4,15 +4,16 @@ import React from 'react'
 interface ContactMapCardProps {
   className?: string
   transportInfo: string
+  mapImageUrl: string
 }
 
-const ContactMapCard: React.FC<ContactMapCardProps> = ({ className, transportInfo }) => {
+const ContactMapCard: React.FC<ContactMapCardProps> = ({ className, transportInfo, mapImageUrl }) => {
   return (
     <div className={clsx('flex w-[35%] items-center justify-center p-8', className)}>
       <div className="flex flex-col gap-4">
         <div className="text-[20px] font-semibold text-text-body">Схема проезда</div>
         <img
-          src="https://placehold.co/600x400"
+          src={mapImageUrl}
           alt="map"
           className="w-full rounded-card object-cover"
         />

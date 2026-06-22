@@ -5,7 +5,7 @@ import { ScheduleGroupPage } from './components/pages/schedule-group-page'
 import { ContactsPage } from './components/pages/contacts-page'
 import { PhonebookPage } from './components/pages/phonebook-page'
 import { AboutPage } from './components/pages/about-page'
-import { AppealsPage } from './components/pages/appeals-page'
+import { AppealsPage, SuperiorOrgPage, ReviewOrderPage, PersonalReceptionPage } from './components/pages'
 import { LoginPage } from './components/pages/admin/login-page'
 import { AdminGroupsPage } from './components/pages/admin/groups-page'
 import { AdminGroupLessonsPage } from './components/pages/admin/group-lessons-page'
@@ -35,6 +35,9 @@ export default function App() {
         <Route path="/phonebook" element={<PhonebookPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/appeals" element={<AppealsPage />} />
+        <Route path="/appeals/superior-org" element={<SuperiorOrgPage />} />
+        <Route path="/appeals/review-order" element={<ReviewOrderPage />} />
+        <Route path="/appeals/personal-reception" element={<PersonalReceptionPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/admin" element={<Navigate to="/admin/groups" replace />} />
         <Route

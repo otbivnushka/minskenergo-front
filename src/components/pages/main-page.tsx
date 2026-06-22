@@ -8,7 +8,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { KioskLayout, MenuButtonContainer } from '@/components/widgets/'
-import { Carousel } from '@/components/shared/'
+import { Carousel, WarningCard } from '@/components/shared/'
 
 export interface Block {
   title: string
@@ -28,6 +28,7 @@ const MainPage: React.FC = () => {
   return (
     <KioskLayout title="Главная">
       <div className="flex-1 flex flex-col">
+        <WarningCard />
         <Carousel />
         <MenuButtonContainer blocks={blocks} />
       </div>

@@ -67,7 +67,7 @@ const AdminAboutEditPage: React.FC = () => {
 
       <div className="rounded-xl border border-gray-200 bg-white p-6">
         <Editor
-          apiKey={import.meta.env.VITE_TINYMCE_API_KEY}
+          tinymceScriptSrc="/tinymce/tinymce.min.js"
           onInit={(_evt, editor) => {
             editorRef.current = editor
           }}

@@ -4,4 +4,5 @@ export interface ApiContactInfo {
   email: string
   workHours: string
   transportInfo: string
+  mapImageUrl: string
 }

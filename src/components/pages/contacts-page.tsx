@@ -25,7 +25,7 @@ const ContactsPage: React.FC = () => {
       <div className="h-full flex justify-center items-center">
         <div className="flex justify-between bg-[#F5F7FA] rounded-card">
           <ContactInfoList contacts={contacts!} />
-          <ContactMapCard transportInfo={contacts?.transportInfo ?? ''} />
+          <ContactMapCard transportInfo={contacts?.transportInfo ?? ''} mapImageUrl={contacts?.mapImageUrl ?? ''} />
         </div>
       </div>
     </KioskLayout>

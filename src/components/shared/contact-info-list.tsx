@@ -22,6 +22,7 @@ const labels: Record<keyof ApiContactInfo, string> = {
   email: 'Email',
   workHours: 'Часы работы',
   transportInfo: '',
+  mapImageUrl: '',
 }
 
 const ContactInfoList: React.FC<ContactInfoListProps> = ({ className, contacts }) => {

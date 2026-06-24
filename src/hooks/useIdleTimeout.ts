@@ -1,7 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const TIMEOUT = 300_000
+const TIMEOUT = 300000
 
 export function useIdleTimeout() {
   const navigate = useNavigate()

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
   Users,
-  GraduationCap,
   Building2,
   BookOpen,
   ClipboardList,
@@ -26,12 +25,6 @@ interface Props {
 
 const navItems = [
   { to: '/admin/groups', label: 'Группы', icon: Users, roles: ['admin', 'methodist'] },
-  {
-    to: '/admin/teachers',
-    label: 'Преподаватели',
-    icon: GraduationCap,
-    roles: ['admin', 'methodist'],
-  },
   { to: '/admin/classrooms', label: 'Аудитории', icon: Building2, roles: ['admin', 'methodist'] },
   { to: '/admin/topics', label: 'Темы', icon: BookOpen, roles: ['admin', 'methodist'] },
   {

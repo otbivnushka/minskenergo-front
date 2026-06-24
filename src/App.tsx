@@ -9,7 +9,6 @@ import { AppealsPage, SuperiorOrgPage, ReviewOrderPage, PersonalReceptionPage } 
 import { LoginPage } from './components/pages/admin/login-page'
 import { AdminGroupsPage } from './components/pages/admin/groups-page'
 import { AdminGroupLessonsPage } from './components/pages/admin/group-lessons-page'
-import { AdminTeachersPage } from './components/pages/admin/teachers-page'
 import { AdminClassroomsPage } from './components/pages/admin/classrooms-page'
 import { AdminTopicsPage } from './components/pages/admin/topics-page'
 import { AdminCurriculumsPage } from './components/pages/admin/curriculums-page'
@@ -53,14 +52,6 @@ export default function App() {
           element={
             <ProtectedRoute>
               <AdminGroupLessonsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/teachers"
-          element={
-            <ProtectedRoute>
-              <AdminTeachersPage />
             </ProtectedRoute>
           }
         />

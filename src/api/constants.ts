@@ -12,8 +12,6 @@ export const ApiRoutes = {
   APPEALS: '/appeals',
   APPEAL_BY_ID: (id: number) => `/appeals/${id}`,
   APPEAL_READ: (id: number) => `/appeals/${id}/read`,
-  TEACHERS: '/teachers',
-  TEACHER_BY_ID: (id: number) => `/teachers/${id}`,
   CLASSROOMS: '/classrooms',
   CLASSROOM_BY_ID: (id: number) => `/classrooms/${id}`,
   TOPICS: '/topics',

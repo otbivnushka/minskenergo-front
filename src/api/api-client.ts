@@ -4,7 +4,6 @@ import { contactsRequests } from './requests/contacts'
 import { aboutRequests } from './requests/about'
 import { appealsRequests } from './requests/appeals'
 import { authRequests } from './requests/auth'
-import { teachersRequests } from './requests/teachers'
 import { classroomsRequests } from './requests/classrooms'
 import { topicsRequests } from './requests/topics'
 import { lessonTypesRequests } from './requests/lessonTypes'
@@ -23,7 +22,6 @@ export const Api = {
   about: aboutRequests,
   appeals: appealsRequests,
   auth: authRequests,
-  teachers: teachersRequests,
   classrooms: classroomsRequests,
   topics: topicsRequests,
   lessonTypes: lessonTypesRequests,

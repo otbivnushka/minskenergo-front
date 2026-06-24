@@ -14,7 +14,6 @@ import {
 } from '../../../hooks/queries/useLessons'
 import { useTopics } from '../../../hooks/queries/useTopics'
 import { useLessonTypes } from '../../../hooks/queries/useLessonTypes'
-import { useTeachers } from '../../../hooks/queries/useTeachers'
 import { useClassrooms } from '../../../hooks/queries/useClassrooms'
 import { AdminLayout } from '../../widgets/admin-layout'
 import { extractTime, extractDate } from '../../../utils/time'
@@ -32,7 +31,6 @@ const AdminGroupLessonsPage: React.FC = () => {
 
   const { data: topics } = useTopics()
   const { data: lessonTypes } = useLessonTypes()
-  const { data: teachers } = useTeachers()
   const { data: classrooms } = useClassrooms()
 
   const { data: group } = useQuery({
@@ -58,7 +56,6 @@ const AdminGroupLessonsPage: React.FC = () => {
     timeEnd: '',
     topicId: 0,
     lessonTypeId: 0,
-    teacherId: 0,
     classroomId: 0,
     sortOrder: 0,
   })
@@ -79,7 +76,6 @@ const AdminGroupLessonsPage: React.FC = () => {
       timeEnd: extractTime(l.timeEnd),
       topicId: l.topicId,
       lessonTypeId: l.lessonTypeId,
-      teacherId: l.teacherId,
       classroomId: l.classroomId,
       sortOrder: l.sortOrder,
     })
@@ -168,7 +164,6 @@ const AdminGroupLessonsPage: React.FC = () => {
                 <th className="px-5 py-3 font-medium">Время</th>
                 <th className="px-5 py-3 font-medium">Тема</th>
                 <th className="px-5 py-3 font-medium">Тип</th>
-                <th className="px-5 py-3 font-medium">Преподаватель</th>
                 <th className="px-5 py-3 font-medium">Аудитория</th>
                 <th className="w-[80px] px-5 py-3 font-medium" />
               </tr>
@@ -182,7 +177,6 @@ const AdminGroupLessonsPage: React.FC = () => {
                   </td>
                   <td className="px-5 py-3 text-gray-900">{l.topic.name}</td>
                   <td className="px-5 py-3 text-gray-600">{l.lessonType.name}</td>
-                  <td className="px-5 py-3 text-gray-600">{l.teacher.fullName}</td>
                   <td className="px-5 py-3 text-gray-600">{l.classroom.name}</td>
                   <td className="px-5 py-3">
                     <div className="flex gap-2">
@@ -208,7 +202,7 @@ const AdminGroupLessonsPage: React.FC = () => {
               ))}
               {groupLessons?.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-5 py-8 text-center text-gray-400">
+                  <td colSpan={6} className="px-5 py-8 text-center text-gray-400">
                     Нет занятий
                   </td>
                 </tr>
@@ -298,22 +292,6 @@ const AdminGroupLessonsPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="mb-3 flex flex-col gap-1">
-              <label className="text-sm font-medium text-gray-700">Преподаватель</label>
-              <select
-                value={form.teacherId}
-                onChange={(e) => set('teacherId', Number(e.target.value))}
-                className="rounded-lg border border-gray-300 px-4 py-2.5 text-base outline-none focus:border-primary"
-              >
-                <option value={0}>— выберите —</option>
-                {teachers?.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.fullName}
-                  </option>
-                ))}
-              </select>
-            </div>
-
             <div className="mb-6 flex flex-col gap-1">
               <label className="text-sm font-medium text-gray-700">Аудитория</label>
               <select
@@ -347,7 +325,6 @@ const AdminGroupLessonsPage: React.FC = () => {
                   !form.timeEnd ||
                   !form.topicId ||
                   !form.lessonTypeId ||
-                  !form.teacherId ||
                   !form.classroomId
                 }
                 className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary disabled:opacity-60"

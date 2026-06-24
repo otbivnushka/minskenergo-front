@@ -4,9 +4,6 @@ export const queryKeys = {
     byId: (id: number) => ['groups', id] as const,
     lessons: (id: number) => ['groups', id, 'lessons'] as const,
   },
-  teachers: {
-    all: ['teachers'] as const,
-  },
   classrooms: {
     all: ['classrooms'] as const,
   },

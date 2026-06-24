@@ -13,7 +13,6 @@ export interface ApiLesson {
   timeEnd: string
   topic: string
   lessonType: string
-  teacher: string
   classroom: string
 }
 
@@ -25,12 +24,10 @@ export interface ApiLessonFull {
   timeEnd: string
   topicId: number
   lessonTypeId: number
-  teacherId: number
   classroomId: number
   sortOrder: number
   topic: { id: number; name: string }
   lessonType: { id: number; name: string }
-  teacher: { id: number; fullName: string }
   classroom: { id: number; name: string }
 }
 
@@ -41,7 +38,6 @@ export interface CreateLessonDto {
   timeEnd: string
   topicId: number
   lessonTypeId: number
-  teacherId: number
   classroomId: number
   sortOrder?: number
 }

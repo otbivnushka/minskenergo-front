@@ -2,7 +2,7 @@ import React from 'react'
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { Plus, Pencil, Trash2, ArrowLeft } from 'lucide-react'
+import { Plus, Pencil, Trash2, ArrowLeft, Download } from 'lucide-react'
 import type { ApiLessonFull, CreateLessonDto } from '../../../api/dto/groups.dto'
 import { Api } from '../../../api'
 import { queryKeys } from '../../../api/keys'
@@ -28,6 +28,7 @@ const AdminGroupLessonsPage: React.FC = () => {
   const create = useCreateLesson()
   const update = useUpdateLesson()
   const remove = useDeleteLesson()
+  const [docGenerating, setDocGenerating] = useState(false)
 
   const { data: topics } = useTopics()
   const { data: lessonTypes } = useLessonTypes()
@@ -93,6 +94,25 @@ const AdminGroupLessonsPage: React.FC = () => {
     }
   }
 
+  const handleDownload = async () => {
+    setDocGenerating(true)
+    try {
+      const blob = await Api.schedule.generateDocx(gid)
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `schedule-group-${gid}.docx`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    } catch {
+      alert('Ошибка при генерации документа')
+    } finally {
+      setDocGenerating(false)
+    }
+  }
+
   const set = <K extends keyof CreateLessonDto>(key: K, value: CreateLessonDto[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }))
   }
@@ -116,15 +136,25 @@ const AdminGroupLessonsPage: React.FC = () => {
           >
             <ArrowLeft size={20} />
           </button>
-          <h1 className="text-2xl font-semibold text-gray-900">Уроки группы</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Занятия группы</h1>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary"
-        >
-          <Plus size={18} /> Создать урок
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handleDownload}
+            disabled={docGenerating}
+            className="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-60"
+          >
+            <Download size={18} /> {docGenerating ? 'Генерация...' : 'Скачать документ'}
+          </button>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary"
+          >
+            <Plus size={18} /> Создать занятие
+          </button>
+        </div>
       </div>
 
       {isPending ? (
@@ -166,7 +196,7 @@ const AdminGroupLessonsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => {
-                          if (confirm('Удалить урок?')) remove.mutate(l.id)
+                          if (confirm('Удалить занятие?')) remove.mutate(l.id)
                         }}
                         className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-500"
                       >
@@ -179,7 +209,7 @@ const AdminGroupLessonsPage: React.FC = () => {
               {groupLessons?.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-5 py-8 text-center text-gray-400">
-                    Нет уроков
+                    Нет занятий
                   </td>
                 </tr>
               )}
@@ -198,7 +228,7 @@ const AdminGroupLessonsPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="mb-4 text-lg font-semibold text-gray-900">
-              {modal === 'create' ? 'Создать урок' : 'Редактировать урок'}
+              {modal === 'create' ? 'Создать занятие' : 'Редактировать занятие'}
             </h2>
 
             <div className="mb-3 flex flex-col gap-1">

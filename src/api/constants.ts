@@ -31,6 +31,8 @@ export const ApiRoutes = {
   SLIDE_BY_ID: (id: number) => `/slides/${id}`,
   WARNINGS: '/warnings',
   WARNING_BY_ID: (id: number) => `/warnings/${id}`,
+  SCHEDULE_TEMPLATE: '/schedule/template',
+  SCHEDULE_GENERATE: (groupId: number) => `/schedule/generate/${groupId}`,
   LOGIN: '/auth/login',
   ME: '/auth/me',
 } as const

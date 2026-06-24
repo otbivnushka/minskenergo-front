@@ -11,6 +11,7 @@ import {
 } from '../../../hooks/queries/useGroups'
 import { useCurriculums } from '../../../hooks/queries/useCurriculums'
 import { AdminLayout } from '../../widgets/admin-layout'
+import { formatDate } from '@/utils/time'
 
 const AdminGroupsPage: React.FC = () => {
   const navigate = useNavigate()
@@ -80,8 +81,8 @@ const AdminGroupsPage: React.FC = () => {
               {groups?.map((g) => (
                 <tr key={g.id} className="border-t border-gray-100">
                   <td className="px-5 py-3 font-medium text-gray-900">{g.name}</td>
-                  <td className="px-5 py-3 text-gray-600">{g.dateStart}</td>
-                  <td className="px-5 py-3 text-gray-600">{g.dateEnd}</td>
+                  <td className="px-5 py-3 text-gray-600">{formatDate(g.dateStart)}</td>
+                  <td className="px-5 py-3 text-gray-600">{formatDate(g.dateEnd)}</td>
                   <td className="px-5 py-3">
                     <div className="flex gap-2">
                       <button
@@ -89,7 +90,7 @@ const AdminGroupsPage: React.FC = () => {
                         onClick={() => navigate(`/admin/groups/${g.id}/lessons`)}
                         className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-primary hover:bg-primary/5 transition-colors"
                       >
-                        <BookOpen size={14} /> Уроки
+                        <BookOpen size={14} /> Занятия
                       </button>
                       <button
                         type="button"

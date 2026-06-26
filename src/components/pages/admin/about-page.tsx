@@ -20,23 +20,19 @@ const AdminAboutPage: React.FC = () => {
   const [modal, setModal] = useState<null | 'create' | number>(null)
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
-  const [icon, setIcon] = useState('')
-
   const openCreate = () => {
     setTitle('')
     setContent('')
-    setIcon('')
     setModal('create')
   }
   const openEdit = (s: ApiAboutSection) => {
     setTitle(s.title)
     setContent(s.content)
-    setIcon(s.icon)
     setModal(s.id)
   }
 
   const save = () => {
-    const data = { title, content, icon }
+    const data = { title, content }
     if (modal === 'create') create.mutate(data as never, { onSuccess: () => setModal(null) })
     else
       update.mutate(
@@ -47,7 +43,7 @@ const AdminAboutPage: React.FC = () => {
 
   const handleEditContent = async () => {
     if (modal === 'create') {
-      const data = { title, content: '', icon }
+      const data = { title, content: '' }
       create.mutate(data as never, {
         onSuccess: (created) => {
           navigate(`/admin/about/edit?id=${(created as ApiAboutSection).id}`)
@@ -123,15 +119,6 @@ const AdminAboutPage: React.FC = () => {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="rounded-lg border border-gray-300 px-4 py-2.5 text-base outline-none focus:border-primary"
-              />
-            </div>
-            <div className="flex flex-col gap-1 mb-3">
-              <label className="text-sm font-medium text-gray-700">Иконка</label>
-              <input
-                type="text"
-                value={icon}
-                onChange={(e) => setIcon(e.target.value)}
                 className="rounded-lg border border-gray-300 px-4 py-2.5 text-base outline-none focus:border-primary"
               />
             </div>

@@ -1,9 +1,9 @@
-import React from 'react'
-import { useState, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { Editor } from '@tinymce/tinymce-react'
-import type { Editor as TinyMCEEditor } from 'tinymce'
+import SunEditor, { plugins } from 'suneditor'
+import 'suneditor/css/editor'
+import 'suneditor/css/contents'
 import { Api } from '../../../api'
 import { queryKeys } from '../../../api/keys'
 import { AdminLayout } from '../../widgets/admin-layout'
@@ -15,13 +15,37 @@ const AdminAboutEditPage: React.FC = () => {
   const qc = useQueryClient()
   const id = Number(searchParams.get('id'))
   const [saving, setSaving] = useState(false)
-  const editorRef = useRef<TinyMCEEditor | null>(null)
+  const editorRef = useRef<HTMLDivElement>(null)
+  const editor = useRef<ReturnType<typeof SunEditor.create> | null>(null)
 
   const contentFromState = (location.state as { content?: string } | null)?.content ?? ''
 
+  useEffect(() => {
+    if (editorRef.current && !editor.current) {
+      editor.current = SunEditor.create(editorRef.current, {
+        plugins,
+        value: contentFromState,
+        height: '700',
+        buttonList: [
+          ['undo', 'redo'],
+          ['bold', 'italic', 'underline', 'strike'],
+          ['fontColor', 'backgroundColor'],
+          ['align', 'list', 'outdent', 'indent'],
+          ['table', 'link', 'image'],
+          ['removeFormat'],
+          ['codeView', 'fullScreen'],
+        ],
+      })
+    }
+    return () => {
+      editor.current?.destroy()
+      editor.current = null
+    }
+  }, [])
+
   const handleSave = async () => {
     if (Number.isNaN(id)) return
-    const html = editorRef.current?.getContent() ?? ''
+    const html = editor.current?.$.html.get() ?? ''
     setSaving(true)
     try {
       await Api.about.update(id, { content: html })
@@ -60,48 +84,11 @@ const AdminAboutEditPage: React.FC = () => {
             disabled={saving}
             className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
           >
-            {saving ? 'Сохранение…' : 'Сохранить'}
+            {saving ? 'Сохранение...' : 'Сохранить'}
           </button>
         </div>
       </div>
-
-      <div className="rounded-xl border border-gray-200 bg-white p-6">
-        <Editor
-          tinymceScriptSrc="/tinymce/tinymce.min.js"
-          onInit={(_evt, editor) => {
-            editorRef.current = editor
-          }}
-          initialValue={contentFromState}
-          init={{
-            height: 700,
-            menubar: true,
-            content_css: '/editor-content.css',
-            plugins: [
-              'advlist',
-              'autolink',
-              'lists',
-              'link',
-              'image',
-              'charmap',
-              'preview',
-              'anchor',
-              'searchreplace',
-              'visualblocks',
-              'code',
-              'fullscreen',
-              'insertdatetime',
-              'media',
-              'table',
-              'help',
-              'wordcount',
-            ],
-            toolbar:
-              'undo redo | blocks | bold italic forecolor | ' +
-              'alignleft aligncenter alignright alignjustify | ' +
-              'bullist numlist outdent indent | removeformat | help',
-          }}
-        />
-      </div>
+      <div ref={editorRef} />
     </AdminLayout>
   )
 }

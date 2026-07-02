@@ -48,6 +48,14 @@
 }
 
 @layer components {
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
   .scrollbar-kiosk {
     scrollbar-width: auto;
     scrollbar-color: #c0c4cc transparent;

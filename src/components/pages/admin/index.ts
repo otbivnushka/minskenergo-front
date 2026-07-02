@@ -1,4 +1,6 @@
 export { AdminAboutPage } from './about-page'
+export { AdminAppealInfoPage } from './appeal-info-page'
+export { default as AdminAppealInfoEditPage } from './appeal-info-edit-page'
 export { default as AdminAboutEditPage } from './about-edit-page'
 export { AdminClassroomsPage } from './classrooms-page'
 export { AdminContactsPage } from './contacts-page'

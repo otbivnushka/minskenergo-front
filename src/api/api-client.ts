@@ -13,6 +13,7 @@ import { curriculumsRequests } from './requests/curriculums'
 import { imagesRequests } from './requests/images'
 import { slidesRequests } from './requests/slides'
 import { warningsRequests } from './requests/warnings'
+import { appealInfoRequests } from './requests/appealInfo'
 import { scheduleRequests } from './requests/schedule'
 
 export const Api = {
@@ -32,4 +33,5 @@ export const Api = {
   slides: slidesRequests,
   warnings: warningsRequests,
   schedule: scheduleRequests,
+  appealInfo: appealInfoRequests,
 }

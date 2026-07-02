@@ -27,6 +27,8 @@ export const ApiRoutes = {
   IMAGE_BY_ID: (id: number) => `/images/${id}`,
   SLIDES: '/slides',
   SLIDE_BY_ID: (id: number) => `/slides/${id}`,
+  APPEAL_INFO: '/appeal-info',
+  APPEAL_INFO_BY_ID: (id: number) => `/appeal-info/${id}`,
   WARNINGS: '/warnings',
   WARNING_BY_ID: (id: number) => `/warnings/${id}`,
   SCHEDULE_TEMPLATE: '/schedule/template',

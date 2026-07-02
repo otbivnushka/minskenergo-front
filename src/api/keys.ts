@@ -40,6 +40,9 @@ export const queryKeys = {
   slides: {
     all: ['slides'] as const,
   },
+  appealInfo: {
+    all: ['appeal-info'] as const,
+  },
   warnings: {
     all: ['warnings'] as const,
   },

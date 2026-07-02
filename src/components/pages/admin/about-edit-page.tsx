@@ -88,6 +88,9 @@ const AdminAboutEditPage: React.FC = () => {
           </button>
         </div>
       </div>
+      <p className="mb-4 text-sm text-gray-500">
+        Чтобы добавить изображение — сначала загрузите его на вкладке «Изображение», скопируйте ссылку, затем вставьте через кнопку «Изображение» → ссылка.
+      </p>
       <div ref={editorRef} />
     </AdminLayout>
   )

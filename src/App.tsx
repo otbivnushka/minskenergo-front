@@ -17,6 +17,8 @@ import { AdminDepartmentsPage } from './components/pages/admin/departments-page'
 import { AdminContactsPage } from './components/pages/admin/contacts-page'
 import { AdminAboutPage } from './components/pages/admin/about-page'
 import AdminAboutEditPage from './components/pages/admin/about-edit-page'
+import { AdminAppealInfoPage } from './components/pages/admin/appeal-info-page'
+import AdminAppealInfoEditPage from './components/pages/admin/appeal-info-edit-page'
 import { AdminUsersPage } from './components/pages/admin/users-page'
 import { AdminWarningsPage } from './components/pages/admin/warnings-page'
 import { AdminImagesPage } from './components/pages/admin/images-page'
@@ -116,6 +118,22 @@ export default function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <AdminAboutEditPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/appeal-info"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminAppealInfoPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/appeal-info/edit"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminAppealInfoEditPage />
             </ProtectedRoute>
           }
         />
